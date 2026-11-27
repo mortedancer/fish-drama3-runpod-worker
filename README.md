@@ -29,6 +29,13 @@ What is ours and what is theirs is listed in [`NOTICE`](NOTICE).
 > **Status:** v0.1.1 verified live on RunPod Serverless (27.11.2026): L40S and RTX 6000 Ada, cached model
 > `fishaudio/drama-3`, image built by GitHub Actions into GHCR. See *Measured on RunPod*.
 
+## Где используется / Used by
+
+* [**LocalPlayTTS**](https://github.com/mortedancer/localplaytts): a tool for voicing plays (scripts → per-character
+  lines → audio). Its `runpod_fish` TTS backend sends each line to an endpoint running this worker, clones each
+  character's voice from a reference clip plus transcript, maps the script markup to Drama 3 tags, and keeps a
+  spend counter with a hard per-job limit. On 27.11.2026 a 6-line scene was voiced through it on L40S for about $0.02.
+
 ## Requirements
 
 | What | Value | Why |
