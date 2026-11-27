@@ -22,6 +22,6 @@
       { "key": "DEVICE", "value": "cuda:0" },
       { "key": "MAX_TEXT_LENGTH", "value": "3000" }
     ],
-    "allowedCudaVersions": ["13.0", "12.9"]
+    "allowedCudaVersions": ["13.2", "13.1", "13.0", "12.9"]
   }
 }

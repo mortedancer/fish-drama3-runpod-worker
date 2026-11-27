@@ -32,7 +32,7 @@ from errors import InvalidInput, WorkerError  # noqa: E402
 from inputs import max_text_length, parse_tts_input  # noqa: E402
 from server import FishServer  # noqa: E402
 
-WORKER_VERSION = "0.1.0"
+WORKER_VERSION = "0.1.1"
 logging.basicConfig(level=os.environ.get("LOG_LEVEL", "INFO"), format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("fish-worker")
 
@@ -64,7 +64,14 @@ def boot() -> None:
         return
     log.info("weights found (%s): %s", _boot_check.source, _boot_check.path)
     if os.environ.get("WARMUP_ON_START", "1") not in ("0", "false", "no"):
-        get_server(start=True)
+        # Block until the model is loaded *before* runpod.serverless.start(): the worker then stays
+        # "initializing" while Drama 3 loads, instead of reporting ready at once, taking a quick job,
+        # and being stopped by a short idle timeout halfway through the load (seen on Runpod, 27.11.2026).
+        srv = get_server(start=True)
+        try:
+            srv.wait_ready()
+        except WorkerError as exc:
+            log.error("warm-up failed: %s: %s (jobs will report it)", exc.code, exc)
 
 
 def health(_inp: Dict[str, Any]) -> Dict[str, Any]:

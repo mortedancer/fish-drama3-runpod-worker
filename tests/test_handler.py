@@ -244,7 +244,7 @@ def test_root_entrypoint_runs_through_runpod_sdk(env, monkeypatch):
                           capture_output=True, text=True, timeout=120, env=e, cwd=ROOT)
     log = proc.stdout + proc.stderr
     assert proc.returncode == 0, log
-    assert "completed successfully" in log and "'worker_version': '0.1.0'" in log and "fishaudio/drama-3" in log
+    assert "completed successfully" in log and "'worker_version': '0.1.1'" in log and "fishaudio/drama-3" in log
 
 
 def test_root_shim_exports_handler():
@@ -253,3 +253,10 @@ def test_root_shim_exports_handler():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     assert callable(mod.handler) and callable(mod.main)
+
+
+def test_boot_blocks_until_server_ready(env):
+    """boot() must not return before the model is loaded (Runpod would mark the worker ready too early)."""
+    make_weights(str(env.weights))
+    env.H.boot()
+    assert env.H._server.state == "ready" and env.H._server.load_time_s is not None

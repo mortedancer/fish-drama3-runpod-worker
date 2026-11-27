@@ -110,7 +110,7 @@ Output:
   "audio_base64": "...", "format": "wav", "sample_rate": 44100, "duration_sec": 3.412,
   "seed_used": 42, "gen_time_s": 2.91, "vram_peak_gb": 44.2,
   "cold_start": true, "server_load_s": 141.3, "server_wait_s": 120.4,
-  "text_chars": 58, "references": 2, "model": "fishaudio/drama-3", "worker_version": "0.1.0"
+  "text_chars": 58, "references": 2, "model": "fishaudio/drama-3", "worker_version": "0.1.1"
 }
 ```
 
