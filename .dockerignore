@@ -9,3 +9,6 @@ checkpoints
 *.safetensors
 *.pth
 .github
+
+samples
+README.ru.md

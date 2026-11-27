@@ -34,6 +34,14 @@ Our own code (written from scratch for this project)
 No code was taken from sdancer/fish-audio-s2-pro (no public source or license found, 27.11.2026)
 or from other third-party RunPod workers.
 
+
+Sample audio
+------------
+The files in samples/ are TTS outputs we generated ourselves on our Runpod
+endpoint, with the model's default voice and no reference clip. Under
+FACL v1.0 §V, model output is not a Derivative Work; under §IV(c)(iii),
+as between us and Fish Audio we own these outputs to the extent permitted
+by law. They are published only as documentation / evaluation examples.
 License terms
 -------------
 This repository is a TEMPLATE only. Nobody hosts it for you: each person deploys it privately on

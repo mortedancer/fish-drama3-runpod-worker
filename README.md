@@ -44,6 +44,22 @@ What is ours and what is theirs is listed in [`NOTICE`](NOTICE).
 * `health` and one-shot `download_weights` jobs, so you can fill a network volume without baking weights into the image.
 * Warm-up during worker initialization, so a short idle timeout cannot kill the worker mid-load.
 
+
+## Sample audio
+
+Listen first: these four clips were generated on our own endpoint (L40S, cached model `fishaudio/drama-3`, worker v0.1.1, 27.11.2026) with the **model's default voice** — no reference audio and no cloned voice of a real person. The lines are short originals written for this worker's smoke test.
+
+Under the Fish Audio Community License v1.0, model output is **not** a Derivative Work (§V), and as between us and Fish Audio we own these outputs to the extent permitted by law (§IV(c)(iii)). §IV(b) still forbids imitating an identifiable person without consent; these samples do not do that.
+
+| Clip | Language | Voice source | Text |
+|---|---|---|---|
+| [01_ru_warm.mp3](samples/01_ru_warm.mp3) | Russian | Model default (no reference) | `[спокойно, тепло] Привет! Это проверка голоса Drama 3.` |
+| [02_ru_joyful.mp3](samples/02_ru_joyful.mp3) | Russian | Model default (no reference) | `[радостно] Ура! Мы наконец-то закончили репетицию.` |
+| [03_ru_tired.mp3](samples/03_ru_tired.mp3) | Russian | Model default (no reference) | `[устало] Ладно, давай ещё раз с самого начала.` |
+| [04_ru_thoughtful.mp3](samples/04_ru_thoughtful.mp3) | Russian | Model default (no reference) | `[задумчиво] Знаешь, я долго думала, стоит ли тебе это говорить. Мы столько лет работали вместе, и я всегда считала тебя самым честным человеком в театре. Но вчера вечером, когда все уже разошлись, я случайно увидела, как ты выходил из кабинета директора с той самой папкой. [тихо] Объясни мне, пожалуйста. Я хочу услышать это от тебя, а не от других.` |
+
+Sources and license notes: [samples/README.md](samples/README.md).
+
 ## Used by
 
 * [**LocalPlayTTS**](https://github.com/mortedancer/localplaytts): a tool for voicing plays (scripts → per-character
