@@ -1,8 +1,9 @@
 {
   "title": "Fish Audio Drama 3 TTS (fish-speech api_server)",
-  "description": "Expressive multilingual text-to-speech and voice cloning with Fish Audio Drama 3 (35B MoE, FP8) behind a JSON job API: wav/mp3/flac/opus, reference clips with transcripts, [directions] and <emphasis>-style tags. Weights: set the endpoint's Model field to fishaudio/drama-3 (RunPod cached model, recommended; verified: cold start ~45 s, RTF ~0.5 on L40S) or attach a network volume (>= 80 GB). Needs a 48 GB Ada GPU (L40/L40S/6000 Ada) and a host driver with CUDA >= 12.9. Template only; weights are downloaded by you from HF under the Fish Audio Community License v1.0 (https://huggingface.co/fishaudio/drama-3/blob/main/LICENSE). Built with Fish Audio. You become the licensee; exposing your endpoint to third parties for their own speech generation is a Hosted Service and needs a separate license from Fish Audio (business@fish.audio). Voice cloning only with the speaker's consent (§IV(b)). Credits: Fish Audio Drama 3 and fish-speech are created by Fish Audio (39 AI, Inc.) — https://huggingface.co/fishaudio/drama-3 · https://github.com/fishaudio/fish-speech · https://fish.audio. These Fish Audio Materials are licensed under the Fish Audio Community License, Version 1.0. Copyright © 39 AI, INC. All Rights Reserved.",
+  "description": "Fish Audio Drama 3 TTS on Runpod Serverless. JSON API in front of fish-speech api_server. Voice cloning, 80+ languages. Needs 48 GB Ada. Built with Fish Audio. Template only; see README.",
   "type": "serverless",
   "category": "audio",
+  "iconUrl": "https://raw.githubusercontent.com/mortedancer/fish-drama3-runpod-worker/master/.runpod/icon.png",
   "config": {
     "runsOn": "GPU",
     "containerDiskInGb": 30,
@@ -46,7 +47,7 @@
         "input": {
           "name": "Weights directory",
           "type": "string",
-          "description": "Drama 3 checkpoint on the attached network volume. Fill it once with the job {\"action\": \"download_weights\"}. A RunPod cached model (Model field = fishaudio/drama-3) is found automatically.",
+          "description": "Drama 3 checkpoint on the attached network volume. Fill it once with {\"action\": \"download_weights\"}. A cached model (endpoint Model = fishaudio/drama-3) is found automatically.",
           "default": "/runpod-volume/checkpoints/drama-3",
           "advanced": false
         }
@@ -56,7 +57,7 @@
         "input": {
           "name": "Max text length",
           "type": "number",
-          "description": "Characters per job; longer text is rejected with TEXT_TOO_LONG. 0 = no limit.",
+          "description": "Maximum characters per TTS job. Longer text is rejected with TEXT_TOO_LONG. Use 600 for short dialogue lines. 0 = no limit.",
           "min": 0,
           "max": 20000,
           "default": 3000
@@ -67,7 +68,7 @@
         "input": {
           "name": "Hugging Face revision",
           "type": "string",
-          "description": "Optional commit hash of fishaudio/drama-3 to pin for download_weights. Empty = main.",
+          "description": "Optional commit hash of fishaudio/drama-3 to pin for download_weights. Leave empty to use main.",
           "default": "",
           "advanced": true
         }
@@ -77,10 +78,22 @@
         "input": {
           "name": "Model load timeout (s)",
           "type": "number",
-          "description": "How long a job waits for the api_server to load the model (and capture CUDA graphs).",
+          "description": "How long a job waits for fish-speech api_server to load Drama 3 and capture CUDA graphs.",
           "min": 60,
           "max": 3600,
           "default": 1200,
+          "advanced": true
+        }
+      },
+      {
+        "key": "GENERATION_TIMEOUT",
+        "input": {
+          "name": "Generation timeout (s)",
+          "type": "number",
+          "description": "How long one TTS job may run after the model is ready. Timed-out jobs return GENERATION_TIMEOUT.",
+          "min": 30,
+          "max": 3600,
+          "default": 600,
           "advanced": true
         }
       },
@@ -89,7 +102,7 @@
         "input": {
           "type": "boolean",
           "name": "Load the model at worker start",
-          "description": "Start loading Drama 3 as soon as the worker boots instead of on the first job.",
+          "description": "Load Drama 3 during worker initialization instead of on the first job. Leave on so a short idle timeout cannot kill a mid-load worker.",
           "default": true,
           "trueValue": "1",
           "falseValue": "0",

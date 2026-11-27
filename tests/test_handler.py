@@ -244,7 +244,10 @@ def test_root_entrypoint_runs_through_runpod_sdk(env, monkeypatch):
                           capture_output=True, text=True, timeout=120, env=e, cwd=ROOT)
     log = proc.stdout + proc.stderr
     assert proc.returncode == 0, log
-    assert "completed successfully" in log and "'worker_version': '0.1.1'" in log and "fishaudio/drama-3" in log
+    assert "completed successfully" in log and "fishaudio/drama-3" in log
+    # import after the subprocess so we assert the version the entrypoint actually embeds
+    import handler as _h
+    assert "'worker_version': %r" % _h.WORKER_VERSION in log
 
 
 def test_root_shim_exports_handler():

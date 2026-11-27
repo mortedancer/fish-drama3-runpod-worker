@@ -32,7 +32,7 @@ from errors import InvalidInput, WorkerError  # noqa: E402
 from inputs import max_text_length, parse_tts_input  # noqa: E402
 from server import FishServer  # noqa: E402
 
-WORKER_VERSION = "0.1.1"
+WORKER_VERSION = "0.1.4"
 logging.basicConfig(level=os.environ.get("LOG_LEVEL", "INFO"), format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("fish-worker")
 

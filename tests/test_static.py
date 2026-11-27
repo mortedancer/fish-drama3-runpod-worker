@@ -139,5 +139,15 @@ def test_full_attribution():
         assert link in readme and link in notice, link
     assert "Built with Fish Audio" in readme and ATTRIBUTION in readme
     import json as _json
-    desc = _json.loads(read(".runpod/hub.json"))["description"]
-    assert ATTRIBUTION in desc and "Fish Audio (39 AI, Inc.)" in desc and "Template only" in desc
+    # Hub card descriptions are stored in a short varchar (community reports: 191).
+    # Keep the blurb short; the full license and attribution live in README and NOTICE.
+    hub = _json.loads(read(".runpod", "hub.json"))
+    desc = hub["description"]
+    assert "Built with Fish Audio" in desc and "Template only" in desc and "README" in desc
+    assert ATTRIBUTION not in desc or len(desc) <= 189  # full legal text does not fit the card
+    assert len(desc) <= 189, "hub.json description is %d chars (max 189)" % len(desc)
+    assert hub.get("iconUrl", "").startswith("https://")
+    for env in hub["config"]["env"]:
+        d = (env.get("input") or {}).get("description", "")
+        assert len(d) <= 189, "%s description is %d chars (max 189)" % (env.get("key"), len(d))
+    assert "GENERATION_TIMEOUT" in {e["key"] for e in hub["config"]["env"]}
