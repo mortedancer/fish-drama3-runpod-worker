@@ -26,14 +26,15 @@ These Fish Audio Materials are licensed under the Fish Audio Community License, 
 
 What is ours and what is theirs is listed in [`NOTICE`](NOTICE).
 
-> **Status:** stage 1. Built and tested without a GPU against a fake api_server (msgpack). The image has
-> not been built, and nothing has run on real hardware yet. See *Limitations*.
+> **Status:** v0.1.1 verified live on RunPod Serverless (27.11.2026): L40S and RTX 6000 Ada, cached model
+> `fishaudio/drama-3`, image built by GitHub Actions into GHCR. See *Measured on RunPod*.
 
 ## Requirements
 
 | What | Value | Why |
 |---|---|---|
-| GPU | **48 GB** (pools `AMPERE_48` = A40/A6000, `ADA_48_PRO` = L40/L40S/6000 Ada) | the official minimum for Drama 3 FP8; 24 GB cards do not work with fish-speech |
+| GPU | **48 GB Ada**: pool `ADA_48_PRO` (L40/L40S/6000 Ada; exclude the "PRO 6000 MIG 2g.48gb" slice) | the official minimum for Drama 3 FP8. Verified on L40S and RTX 6000 Ada. `AMPERE_48` (A40/A6000) has no native FP8 and is untested |
+| CUDA | host driver **≥ 12.9** (allow 12.9, 13.0, 13.1, 13.2) | the base image needs `cuda>=12.9`; on 27.11.2026 RunPod L40S hosts reported only 12.4 and 13.2, so an endpoint restricted to 12.9/13.0 got no worker |
 | Weights storage | **network volume ≥ 80 GB**, or a RunPod *cached model* | the checkpoint is ~75.5 GiB (81.1 GB) |
 | Container disk | 30 GB | the base image is ~6.1 GB compressed |
 | `DEVICE` | `cuda:0` (preset) | otherwise Drama 3 may try to use up to 4 GPUs |
@@ -42,9 +43,10 @@ Weights are **never baked into the image**.
 
 ## Deploy in 5–10 minutes
 
-1. **Image.** Either connect this GitHub repo in RunPod → Serverless → *New Endpoint → Import Git
-   Repository* (RunPod builds the Dockerfile; a new build happens on each GitHub release), or build it
-   yourself (`docker build -t <you>/fish-drama3-worker .`) and push it to a registry.
+1. **Image.** Use the public image `ghcr.io/mortedancer/fish-drama3-runpod-worker:v0.1.1` (built by
+   `.github/workflows/ghcr.yml` on every release; a fork builds its own `ghcr.io/<you>/...`), or connect
+   this GitHub repo in RunPod → Serverless → *New Endpoint → Import Git Repository* (RunPod builds the
+   Dockerfile on each GitHub release), or `docker build` it yourself.
 2. **Storage** (pick one):
    * **Network volume** (default): Storage → *New Network Volume*, **≥ 80 GB**, in a data center that has
      A40/A6000 or L40S. Attach it to the endpoint (*Advanced → Network Volumes*). It mounts at
@@ -52,8 +54,9 @@ Weights are **never baked into the image**.
    * **Cached model**: set the endpoint's *Model* field to `fishaudio/drama-3`. RunPod downloads it to
      `/runpod-volume/huggingface-cache/...` while the worker is scaled down (not billed). The worker
      finds it automatically. One cached model per endpoint.
-3. **Endpoint settings:** GPU 48 GB, Max workers 1, Active workers 0, Idle timeout 5–30 s,
-   Execution timeout ≥ 900 s, Initialization timeout 600 s, FlashBoot on. The `.runpod/hub.json`
+3. **Endpoint settings:** GPU pool `ADA_48_PRO`, allowed CUDA 12.9–13.2, Max workers 1, Active workers 0,
+   Idle timeout 5–30 s, Execution timeout ≥ 900 s, Initialization timeout 600–1800 s, FlashBoot on if
+   your plan allows it. The `.runpod/hub.json`
    defaults are fine.
 4. **First run with a network volume:** fill it once (this takes about 5–10 minutes of GPU time while the
    ~81 GB are copied from Hugging Face):
@@ -188,12 +191,25 @@ hadolint Dockerfile                  # static check (no docker needed)
 `tests/fake_fish_server.py` takes the same flags as `tools/api_server.py`, decodes msgpack, and can
 simulate OOM, crashes, slow generation, load failures and server-side length limits.
 
-## Limitations (stage 1)
+## Measured on RunPod (27.11.2026, worker v0.1.1, cached model)
 
-* Never run on a GPU. Real load time, VRAM and RTF on A40/L40S are unknown. The fish-speech docs say
-  loading plus CUDA-graph capture takes "several minutes".
+| | value |
+|---|---|
+| Cold start (queue → first job starts, cold worker) | 43.7 s; RunPod cold-start metric 42–46 s |
+| Drama 3 load inside the worker (`server_load_s`) | 36.1 s |
+| RTF on L40S (gen time / audio length) | 0.52 on a 27 s line (350 chars), 0.56–0.77 on 3–4 s lines |
+| VRAM | 42.1 GB resident after load (of 44.99 GB visible on L40S); peak 44.3 GB on 350 chars |
+| Billing of a cold job | ≈ cold start (~46 s) + Σ executionTime + idle timeout |
+| Checked | wav / mp3 / flac, clone with reference + transcript, `TEXT_TOO_LONG`, `tts_short_ru`; ASR (faster-whisper) reads the text verbatim, tags are not voiced |
+
+## Limitations
+
+* VRAM headroom on 48 GB cards is under 1 GB at 350 characters. Very long texts may hit `CUDA_OOM`;
+  split long passages into several jobs (`MAX_TEXT_LENGTH=600` preset for dialogue).
+* A40/A6000 (Ampere, no native FP8) is untested.
 * `vram_peak_gb` is device-wide (nvidia-smi), not per process.
 * The exact error text of a real OOM is taken from the server log (fish-speech returns a generic 500).
   The markers are `CUDA out of memory` / `OutOfMemoryError`.
-* Hub tests (`.runpod/tests.json`) run on real GPUs, and `tts_short_ru` needs the weights (cached model or
-  volume). The Hub listing is a template (see *License*); it has not been published yet.
+* Hub tests (`.runpod/tests.json`) contain only `health`: the Hub test environment has no cached model or
+  volume, so a TTS test there would fail with `WEIGHTS_MISSING`. The TTS path (`tts_short_ru` and the
+  cases in *Measured on RunPod*) was checked live on an endpoint with the cached model.

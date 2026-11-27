@@ -82,7 +82,7 @@ def test_hub_json_matches_runpod_reference():
     assert cfg["gpuCount"] == 1
     pools = {"AMPERE_16", "AMPERE_24", "ADA_24", "AMPERE_48", "ADA_48_PRO", "AMPERE_80", "ADA_80_PRO", "HOPPER_141"}
     ids = [g.strip() for g in cfg["gpuIds"].split(",")]
-    assert ids and all(g in pools for g in ids)
+    assert ids and all(g in pools or g.startswith("-NVIDIA ") for g in ids)   # "-<GPU id>" excludes one type
     assert all(not g.endswith("_24") and not g.endswith("_16") for g in ids)  # Drama 3 FP8 needs 48 GB
     keys = set()
     for env in cfg["env"]:
