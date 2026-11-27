@@ -136,20 +136,25 @@ See `.env.example`. The main ones are `WEIGHTS_DIR`, `HF_MODEL_ID`, `HF_REVISION
 
 ## License: read before deploying
 
+> **Template only; weights are downloaded by you from HF under the
+> [Fish Audio Community License v1.0](https://huggingface.co/fishaudio/drama-3/blob/main/LICENSE). Built with Fish Audio. You become the licensee;
+> exposing your endpoint to third parties for their own speech generation is a Hosted Service and needs
+> a separate license from Fish Audio (business@fish.audio). Voice cloning only with the speaker's
+> consent (§IV(b)).**
+
+* This repository (and its RunPod Hub listing) is a **template**: code and a Dockerfile, no weights and
+  no hosted service. Each person deploys it privately on their own RunPod account and downloads the
+  weights from Hugging Face themselves; per §III(c) publishing the template is not a Hosted Service.
 * The base image and the model are **Fish Audio Materials** under the **Fish Audio Community License
-  v1.0** (`LICENSE-FISH-AUDIO`, notice in `NOTICE`). *Built with Fish Audio.*
+  v1.0** (`LICENSE-FISH-AUDIO`, attribution in `NOTICE`).
 * Free for research and non-commercial use, and for commercial use while you **and your affiliates**
   have < USD 500 000 annual revenue.
-* **Hosted Service (section III(c)):** offering TTS or voice cloning to third parties who submit
-  **their own** text or voice samples (a public API, SDK, website or feature whose main purpose is
-  TTS / voiceover / cloning) is **not licensed under the Community License at any revenue level**. It
-  needs a separate written license from Fish Audio (business@fish.audio). Making your own content
-  (dubbing, game characters, an assistant voice) and studio work where you run every generation and
-  deliver only the audio are **not** a Hosted Service.
-* Do not clone the voice of an identifiable living person without their consent.
-* Publishing this template (e.g. on the RunPod Hub) distributes code, not weights. Every deployer
-  downloads the weights themselves and is bound by the license. Do not run a deployment of it as a
-  public TTS API.
+* **Hosted Service (§III(c)):** letting third parties submit **their own** text or voice samples to your
+  endpoint for speech generation (a public API, SDK, website or feature whose main purpose is TTS /
+  voiceover / cloning) needs a separate license from Fish Audio (business@fish.audio). Making your own
+  content (dubbing, game characters, an assistant voice) and studio work where you run every
+  generation and deliver only the audio are **not** a Hosted Service.
+* **Voice cloning only with the speaker's consent (§IV(b)).**
 * The worker code (`handler.py`, `src/`) was written from scratch for this project. No code was taken
   from other RunPod workers (sdancer/fish-audio-s2-pro publishes no source or license).
 
@@ -172,4 +177,4 @@ simulate OOM, crashes, slow generation, load failures and server-side length lim
 * The exact error text of a real OOM is taken from the server log (fish-speech returns a generic 500).
   The markers are `CUDA out of memory` / `OutOfMemoryError`.
 * Hub tests (`.runpod/tests.json`) run on real GPUs, and `tts_short_ru` needs the weights (cached model or
-  volume). Publishing to the Hub is not planned (see *License*).
+  volume). The Hub listing is a template (see *License*); it has not been published yet.

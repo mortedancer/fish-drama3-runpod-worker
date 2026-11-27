@@ -1,17 +1,17 @@
 This worker image is built FROM fishaudio/fish-speech:server-cuda and therefore contains
 Fish Audio Materials.
 
-These Fish Audio Materials are licensed under the Fish Audio Community License, Version 1.0.
-Copyright © 39 AI, INC. All Rights Reserved.
+These Fish Audio Materials are licensed under the Fish Audio Community License, Version 1.0. Copyright © 39 AI, INC. All Rights Reserved.
 
 Built with Fish Audio.
 
-The model weights (fishaudio/drama-3) are NOT part of this repository or image; each
-deployment downloads them from Hugging Face onto its own volume and is bound by the same
-license (copy in LICENSE-FISH-AUDIO). Note section III(c): offering text-to-speech or voice
-cloning to third parties who submit their own text or voice samples (a "Hosted Service")
-is NOT licensed under the Community License at any revenue; it needs a separate written
-license from Fish Audio (business@fish.audio).
+This repository is a TEMPLATE only. Nobody hosts it for you: each person deploys it privately on
+their own RunPod account. The model weights (fishaudio/drama-3) are NOT part of this repository or
+image; weights are downloaded by you from Hugging Face under the Fish Audio Community License v1.0
+(https://huggingface.co/fishaudio/drama-3/blob/main/LICENSE; copy in LICENSE-FISH-AUDIO). Built with Fish Audio.
+You become the licensee. Exposing your endpoint to third parties for their own speech generation is
+a Hosted Service (section III(c)) and needs a separate license from Fish Audio (business@fish.audio).
+Voice cloning only with the speaker's consent (section IV(b)).
 
 The handler code in src/ and handler.py was written for this project from scratch; no code
 was taken from sdancer/fish-audio-s2-pro (no public source or license found, 27.11.2026)
