@@ -1,0 +1,45 @@
+# Fallback image build: GitHub Actions -> GHCR (ghcr.io/<owner>/<repo>).
+# The primary path is RunPod's GitHub integration (it builds the Dockerfile itself on each release).
+# Runs on a published release or by hand. Make the package public once (GitHub -> Packages ->
+# Package settings -> Change visibility) so RunPod can pull it without a registry credential.
+name: ghcr
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      # The fish-speech base image is ~6 GB compressed (~20 GB unpacked); the stock runner has ~14 GB free.
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          sudo docker image prune --all --force || true
+          df -h /
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Image name (lowercase)
+        id: img
+        run: echo "name=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          provenance: false
+          labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
+          tags: |
+            ${{ steps.img.outputs.name }}:${{ github.event.release.tag_name || github.sha }}
+            ${{ steps.img.outputs.name }}:latest
