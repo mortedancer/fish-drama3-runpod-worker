@@ -123,3 +123,21 @@ def test_env_example_has_no_values_for_secrets():
     for line in read(".env.example").splitlines():
         if re.match(r"^\s*(RUNPOD_API_KEY|HF_TOKEN)\s*=", line):
             assert line.split("=", 1)[1].strip() == "", line
+
+
+ATTRIBUTION = "These Fish Audio Materials are licensed under the Fish Audio Community License, Version 1.0. Copyright © 39 AI, INC. All Rights Reserved."
+
+
+def test_full_attribution():
+    assert read("LICENSE-FISH-AUDIO").startswith("# FISH AUDIO COMMUNITY LICENSE AGREEMENT")
+    assert "Version 1.0" in read("LICENSE-FISH-AUDIO")
+    notice = read("NOTICE")
+    assert ATTRIBUTION in notice and "Our own code" in notice and "39 AI, Inc." in notice
+    readme = read("README.md")
+    assert readme.index("## Credits / Acknowledgements") < readme.index("## Requirements")
+    for link in ("https://huggingface.co/fishaudio/drama-3", "https://github.com/fishaudio/fish-speech", "https://huggingface.co/fishaudio/drama-3/blob/main/LICENSE", "https://fish.audio"):
+        assert link in readme and link in notice, link
+    assert "Built with Fish Audio" in readme and ATTRIBUTION in readme
+    import json as _json
+    desc = _json.loads(read(".runpod/hub.json"))["description"]
+    assert ATTRIBUTION in desc and "Fish Audio (39 AI, Inc.)" in desc and "Template only" in desc

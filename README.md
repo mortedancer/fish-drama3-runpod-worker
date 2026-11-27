@@ -7,6 +7,25 @@ The worker runs the official fish-speech `tools/api_server.py` (image `fishaudio
 pinned by digest) on `127.0.0.1:8080` inside the worker and exposes a plain **JSON** job API in front of
 its **msgpack** `/v1/tts` endpoint.
 
+## Credits / Acknowledgements
+
+**Built with Fish Audio.**
+
+All of the speech technology here is the work of **Fish Audio (39 AI, Inc.)**, the authors of
+**Fish Audio Drama 3** and **fish-speech**. This repository is only a thin RunPod wrapper around their
+model and inference server. Thank you to the Fish Audio team for releasing them.
+
+| | |
+|---|---|
+| Model: Fish Audio Drama 3 | [huggingface.co/fishaudio/drama-3](https://huggingface.co/fishaudio/drama-3) |
+| Inference server: fish-speech (`tools/api_server.py`, image `fishaudio/fish-speech`) | [github.com/fishaudio/fish-speech](https://github.com/fishaudio/fish-speech) |
+| License: Fish Audio Community License v1.0 | [LICENSE](https://huggingface.co/fishaudio/drama-3/blob/main/LICENSE) (full copy in [`LICENSE-FISH-AUDIO`](LICENSE-FISH-AUDIO)) |
+| Fish Audio | [fish.audio](https://fish.audio) |
+
+These Fish Audio Materials are licensed under the Fish Audio Community License, Version 1.0. Copyright © 39 AI, INC. All Rights Reserved.
+
+What is ours and what is theirs is listed in [`NOTICE`](NOTICE).
+
 > **Status:** stage 1. Built and tested without a GPU against a fake api_server (msgpack). The image has
 > not been built, and nothing has run on real hardware yet. See *Limitations*.
 

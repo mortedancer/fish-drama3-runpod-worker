@@ -1,18 +1,44 @@
-This worker image is built FROM fishaudio/fish-speech:server-cuda and therefore contains
-Fish Audio Materials.
+Fish Audio Drama 3 — RunPod Serverless worker (template)
+=========================================================
 
 These Fish Audio Materials are licensed under the Fish Audio Community License, Version 1.0. Copyright © 39 AI, INC. All Rights Reserved.
 
 Built with Fish Audio.
 
-This repository is a TEMPLATE only. Nobody hosts it for you: each person deploys it privately on
-their own RunPod account. The model weights (fishaudio/drama-3) are NOT part of this repository or
-image; weights are downloaded by you from Hugging Face under the Fish Audio Community License v1.0
-(https://huggingface.co/fishaudio/drama-3/blob/main/LICENSE; copy in LICENSE-FISH-AUDIO). Built with Fish Audio.
-You become the licensee. Exposing your endpoint to third parties for their own speech generation is
-a Hosted Service (section III(c)) and needs a separate license from Fish Audio (business@fish.audio).
-Voice cloning only with the speaker's consent (section IV(b)).
+Credits
+-------
+Fish Audio Drama 3 (model) and fish-speech (inference server, Docker image
+fishaudio/fish-speech) are created by Fish Audio / 39 AI, Inc.
+  Model:    https://huggingface.co/fishaudio/drama-3
+  Code:     https://github.com/fishaudio/fish-speech
+  License:  https://huggingface.co/fishaudio/drama-3/blob/main/LICENSE  (full copy: LICENSE-FISH-AUDIO)
+  Website:  https://fish.audio
 
-The handler code in src/ and handler.py was written for this project from scratch; no code
-was taken from sdancer/fish-audio-s2-pro (no public source or license found, 27.11.2026)
-or other third-party RunPod workers.
+Fish Audio Materials in this project (NOT our work)
+----------------------------------------------------
+* The Docker base image fishaudio/fish-speech:server-cuda (pinned by digest in the Dockerfile),
+  including fish-speech and its tools/api_server.py, which this worker starts unchanged.
+* The model weights fishaudio/drama-3. They are NOT in this repository or in the image: you
+  download them yourself from Hugging Face onto your own volume or RunPod cached model.
+* LICENSE-FISH-AUDIO: a verbatim copy of the Fish Audio Community License, Version 1.0.
+* The Drama 3 text syntax ([directions], <emphasis> and similar tags) described in README.md
+  follows Fish Audio's documentation.
+
+Our own code (written from scratch for this project)
+----------------------------------------------------
+* handler.py and src/ (audio.py, errors.py, gpu.py, handler.py, inputs.py, server.py, weights.py):
+  the RunPod handler, JSON -> msgpack proxy, weight check/download job, error mapping.
+* tests/ (including tests/fake_fish_server.py, a stand-in for api_server used only in tests).
+* Dockerfile (the layer on top of the Fish Audio base image), .runpod/hub.json, .runpod/tests.json,
+  .env.example, .dockerignore, requirements*.txt, README.md and this NOTICE.
+No code was taken from sdancer/fish-audio-s2-pro (no public source or license found, 27.11.2026)
+or from other third-party RunPod workers.
+
+License terms
+-------------
+This repository is a TEMPLATE only. Nobody hosts it for you: each person deploys it privately on
+their own RunPod account. Weights are downloaded by you from Hugging Face under the Fish Audio
+Community License v1.0 (https://huggingface.co/fishaudio/drama-3/blob/main/LICENSE; copy in LICENSE-FISH-AUDIO). You become the licensee.
+Exposing your endpoint to third parties for their own speech generation is a Hosted Service
+(section III(c)) and needs a separate license from Fish Audio (business@fish.audio).
+Voice cloning only with the speaker's consent (section IV(b)).
