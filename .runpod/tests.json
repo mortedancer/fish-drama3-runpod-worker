@@ -1,0 +1,27 @@
+{
+  "tests": [
+    {
+      "name": "health",
+      "input": { "action": "health" },
+      "timeout": 60000
+    },
+    {
+      "name": "tts_short_ru",
+      "input": {
+        "text": "[спокойно, тепло] Привет! Это проверка голоса Drama 3.",
+        "format": "wav",
+        "seed": 42
+      },
+      "timeout": 1500000
+    }
+  ],
+  "config": {
+    "gpuTypeId": "NVIDIA A40",
+    "gpuCount": 1,
+    "env": [
+      { "key": "DEVICE", "value": "cuda:0" },
+      { "key": "MAX_TEXT_LENGTH", "value": "3000" }
+    ],
+    "allowedCudaVersions": ["13.0", "12.9"]
+  }
+}

@@ -1,0 +1,6 @@
+# Handler-only dependencies, installed into a SEPARATE venv (/opt/worker-venv) so they never
+# touch fish-speech's own pinned stack in /app/.venv. Pinned for reproducible builds.
+runpod==2.4.0
+ormsgpack==1.13.1
+requests==2.34.2
+huggingface_hub==2.5.0

@@ -1,0 +1,90 @@
+{
+  "title": "Fish Audio Drama 3 TTS (fish-speech api_server)",
+  "description": "Expressive multilingual text-to-speech and voice cloning with Fish Audio Drama 3 (35B MoE, FP8) behind a JSON job API: wav/mp3/flac/opus, reference clips with transcripts, [directions] and <emphasis>-style tags. Weights live on a network volume (>= 80 GB) or a RunPod cached model; needs a 48 GB GPU. Fish Audio Community License v1.0: not licensed for use as a public TTS / voice-cloning service.",
+  "type": "serverless",
+  "category": "audio",
+  "config": {
+    "runsOn": "GPU",
+    "containerDiskInGb": 30,
+    "gpuCount": 1,
+    "gpuIds": "AMPERE_48,ADA_48_PRO",
+    "allowedCudaVersions": ["13.0", "12.9"],
+    "presets": [
+      {
+        "name": "Network volume (default)",
+        "defaults": {
+          "WEIGHTS_DIR": "/runpod-volume/checkpoints/drama-3",
+          "MAX_TEXT_LENGTH": 3000,
+          "WARMUP_ON_START": true
+        }
+      },
+      {
+        "name": "Short lines (dialogue)",
+        "defaults": {
+          "WEIGHTS_DIR": "/runpod-volume/checkpoints/drama-3",
+          "MAX_TEXT_LENGTH": 600,
+          "WARMUP_ON_START": true
+        }
+      }
+    ],
+    "env": [
+      { "key": "DEVICE", "value": "cuda:0" },
+      { "key": "HF_MODEL_ID", "value": "fishaudio/drama-3" },
+      {
+        "key": "WEIGHTS_DIR",
+        "input": {
+          "name": "Weights directory",
+          "type": "string",
+          "description": "Drama 3 checkpoint on the attached network volume. Fill it once with the job {\"action\": \"download_weights\"}. A RunPod cached model (Model field = fishaudio/drama-3) is found automatically.",
+          "default": "/runpod-volume/checkpoints/drama-3",
+          "advanced": false
+        }
+      },
+      {
+        "key": "MAX_TEXT_LENGTH",
+        "input": {
+          "name": "Max text length",
+          "type": "number",
+          "description": "Characters per job; longer text is rejected with TEXT_TOO_LONG. 0 = no limit.",
+          "min": 0,
+          "max": 20000,
+          "default": 3000
+        }
+      },
+      {
+        "key": "HF_REVISION",
+        "input": {
+          "name": "Hugging Face revision",
+          "type": "string",
+          "description": "Optional commit hash of fishaudio/drama-3 to pin for download_weights. Empty = main.",
+          "default": "",
+          "advanced": true
+        }
+      },
+      {
+        "key": "SERVER_START_TIMEOUT",
+        "input": {
+          "name": "Model load timeout (s)",
+          "type": "number",
+          "description": "How long a job waits for the api_server to load the model (and capture CUDA graphs).",
+          "min": 60,
+          "max": 3600,
+          "default": 1200,
+          "advanced": true
+        }
+      },
+      {
+        "key": "WARMUP_ON_START",
+        "input": {
+          "type": "boolean",
+          "name": "Load the model at worker start",
+          "description": "Start loading Drama 3 as soon as the worker boots instead of on the first job.",
+          "default": true,
+          "trueValue": "1",
+          "falseValue": "0",
+          "advanced": true
+        }
+      }
+    ]
+  }
+}
