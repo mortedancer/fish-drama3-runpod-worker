@@ -119,6 +119,10 @@ this GitHub repo in Runpod → Serverless → *New Endpoint → Import Git Repos
 Dockerfile on each GitHub release), or `docker build` it yourself. Then apply the same storage and
 endpoint settings as above. The `.runpod/hub.json` defaults are a good starting point.
 
+### Agent-executable deploy skill
+
+If you are an agent, or a human handing this repo to one, follow [`skills/deploy-runpod/SKILL.md`](skills/deploy-runpod/SKILL.md). It has concrete Hub and image-based steps, smoke tests, cost guardrails, and safety rules (no secret printing, no unrelated endpoints, confirm before spending). A dry-run helper is [`scripts/deploy_endpoint.py`](scripts/deploy_endpoint.py). Repo conventions for agents are in [`AGENTS.md`](AGENTS.md).
+
 ## API
 
 Send JSON to the endpoint's `/run` (async) or `/runsync` (wait for the result). The job body is

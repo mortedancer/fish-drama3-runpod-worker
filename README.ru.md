@@ -115,6 +115,8 @@ Hub читает `.runpod/hub.json`, `.runpod/tests.json` и README из **GitHu
 * Ответ: всегда **`audio_base64`**, не URL файла, плюс `format`, `sample_rate`, `duration_sec`, `seed_used`, `gen_time_s`, `cold_start` и др.
 * Первое задание на холодном воркере лучше слать через **`/run` и опрос `/status`**: один только холодный старт уже ~45 с, плюс генерация. Короткий `/runsync` может оборваться по HTTP.
 
+Пошаговая инструкция для агента (на английском): [`skills/deploy-runpod/SKILL.md`](skills/deploy-runpod/SKILL.md). Сухой прогон без запросов к Runpod: [`scripts/deploy_endpoint.py`](scripts/deploy_endpoint.py). Соглашения для агентов: [`AGENTS.md`](AGENTS.md).
+
 ## Холодный старт, FlashBoot и стоимость
 
 Измерено на нашем эндпоинте с кэшированной моделью, воркер v0.1.1, L40S (27–28.11.2026). Это не опубликованный бенчмарк.

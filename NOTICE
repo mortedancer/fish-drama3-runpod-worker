@@ -30,7 +30,8 @@ Our own code (written from scratch for this project)
   the RunPod handler, JSON -> msgpack proxy, weight check/download job, error mapping.
 * tests/ (including tests/fake_fish_server.py, a stand-in for api_server used only in tests).
 * Dockerfile (the layer on top of the Fish Audio base image), .runpod/hub.json, .runpod/tests.json,
-  .env.example, .dockerignore, requirements*.txt, README.md and this NOTICE.
+  .env.example, .dockerignore, requirements*.txt, README.md, README.ru.md, AGENTS.md,
+  skills/deploy-runpod/SKILL.md, scripts/deploy_endpoint.py, and this NOTICE.
 No code was taken from sdancer/fish-audio-s2-pro (no public source or license found, 27.11.2026)
 or from other third-party RunPod workers.
 
