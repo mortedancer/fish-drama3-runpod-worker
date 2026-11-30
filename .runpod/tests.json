@@ -5,7 +5,7 @@
       "input": {
         "action": "health"
       },
-      "timeout": 60000
+      "timeout": 180000
     }
   ],
   "config": {
@@ -19,6 +19,10 @@
       {
         "key": "MAX_TEXT_LENGTH",
         "value": "3000"
+      },
+      {
+        "key": "WARMUP_ON_START",
+        "value": "0"
       }
     ],
     "allowedCudaVersions": [

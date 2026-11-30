@@ -9,6 +9,8 @@ its **msgpack** `/v1/tts` endpoint. Call it with Runpod `/run` or `/runsync`.
 
 A Russian translation is in [README.ru.md](README.ru.md).
 
+[![Runpod](https://api.runpod.io/badge/mortedancer/fish-drama3-runpod-worker)](https://console.runpod.io/hub/listing/mortedancer/fish-drama3-runpod-worker)
+
 [Hub listing](https://console.runpod.io/hub/listing/mortedancer/fish-drama3-runpod-worker) ·
 [Releases](https://github.com/mortedancer/fish-drama3-runpod-worker/releases)
 
@@ -33,7 +35,7 @@ What is ours and what is theirs is listed in [`NOTICE`](NOTICE).
 
 > **Status:** worker code first verified live on Runpod Serverless as v0.1.1 (27.11.2026) on L40S and
 > RTX 6000 Ada, with the cached model `fishaudio/drama-3` and an image built by GitHub Actions into
-> GHCR. This release is **v0.1.4** (listing docs, Hub metadata, and `worker_version`). See
+> GHCR. This release is **v0.1.5** (Hub README badge, more resilient Hub tests, `worker_version`). See
 > *Measured on our endpoint*.
 
 ## Features
@@ -113,7 +115,7 @@ The Hub reads `.runpod/hub.json`, `.runpod/tests.json` and this README from a **
 
 ### Deploy without the Hub
 
-Use the public image `ghcr.io/mortedancer/fish-drama3-runpod-worker:v0.1.4` (built by
+Use the public image `ghcr.io/mortedancer/fish-drama3-runpod-worker:v0.1.5` (built by
 `.github/workflows/ghcr.yml` on every release; a fork builds its own `ghcr.io/<you>/...`), or connect
 this GitHub repo in Runpod → Serverless → *New Endpoint → Import Git Repository* (Runpod builds the
 Dockerfile on each GitHub release), or `docker build` it yourself. Then apply the same storage and
@@ -178,7 +180,7 @@ A successful TTS job returns JSON. Audio is always **`audio_base64`** — the wo
   "audio_base64": "...", "format": "wav", "sample_rate": 44100, "duration_sec": 3.412,
   "seed_used": 42, "gen_time_s": 2.91, "vram_peak_gb": 44.2,
   "cold_start": true, "server_load_s": 141.3, "server_wait_s": 120.4,
-  "text_chars": 58, "references": 2, "model": "fishaudio/drama-3", "worker_version": "0.1.4"
+  "text_chars": 58, "references": 2, "model": "fishaudio/drama-3", "worker_version": "0.1.5"
 }
 ```
 

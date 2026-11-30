@@ -10,6 +10,8 @@ Serverless.
 
 Английский текст (основной): [README.md](README.md).
 
+[![Runpod](https://api.runpod.io/badge/mortedancer/fish-drama3-runpod-worker)](https://console.runpod.io/hub/listing/mortedancer/fish-drama3-runpod-worker)
+
 [Карточка в Hub](https://console.runpod.io/hub/listing/mortedancer/fish-drama3-runpod-worker) ·
 [Релизы](https://github.com/mortedancer/fish-drama3-runpod-worker/releases)
 
@@ -34,7 +36,7 @@ These Fish Audio Materials are licensed under the Fish Audio Community License, 
 
 > **Статус:** код воркера впервые проверен вживую на Runpod Serverless как v0.1.1 (27.11.2026) на L40S
 > и RTX 6000 Ada, с кэшированной моделью `fishaudio/drama-3` и образом, собранным GitHub Actions в
-> GHCR. Этот релиз — **v0.1.4** (документация листинга, метаданные Hub и `worker_version`). См.
+> GHCR. Этот релиз — **v0.1.5** (бейдж Hub в README, более устойчивые тесты Hub, `worker_version`). См.
 > *Измерения на нашем эндпоинте*.
 
 ## Возможности
